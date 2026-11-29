@@ -299,3 +299,121 @@ main {
     gap: 0.45rem 0.85rem;
   }
 }
+
+/* Quiet editorial motion: movement is brief, subtle, and disabled on request. */
+nav a {
+  position: relative;
+  text-decoration: none;
+}
+
+nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.22em;
+  left: 0;
+  height: 1px;
+  background: var(--accent);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+nav a:hover::after,
+nav a:focus-visible::after,
+nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.page-card {
+  border-color: var(--border);
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.page-card:hover,
+.page-card:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0.45rem 1.1rem rgba(48, 19, 20, 0.12);
+  transform: translateY(-3px);
+}
+
+.page-card:focus-visible {
+  outline-offset: 4px;
+}
+
+.hero h1,
+.hero .hero-intro,
+.hero .piano-rule {
+  animation: hero-arrive 650ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+
+.hero .hero-intro {
+  animation-delay: 140ms;
+}
+
+.hero .piano-rule {
+  animation-delay: 280ms;
+}
+
+@keyframes hero-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.motion-ready .motion-reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.motion-reveal {
+  transition: opacity 550ms ease, transform 550ms cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+
+.page-cards .motion-reveal:nth-child(2),
+.profile-grid .motion-reveal:nth-child(2) {
+  transition-delay: 60ms;
+}
+
+.page-cards .motion-reveal:nth-child(3),
+.profile-grid .motion-reveal:nth-child(3) {
+  transition-delay: 120ms;
+}
+
+.page-cards .motion-reveal:nth-child(4),
+.profile-grid .motion-reveal:nth-child(4) {
+  transition-delay: 180ms;
+}
+
+.reading-progress {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 10;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .motion-ready .motion-reveal:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
+}
