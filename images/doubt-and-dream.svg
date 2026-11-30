@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-labelledby="title desc">
+  <title id="title">Dreams and doubt</title>
+  <desc id="desc">Vintage-inspired line art of a sleeper, a crescent moon, question marks, and a candle.</desc>
+  <defs>
+    <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="5" r=".8" fill="#8c6f55" opacity=".18"/>
+      <circle cx="13" cy="14" r=".65" fill="#8c6f55" opacity=".14"/>
+    </pattern>
+  </defs>
+  <rect width="720" height="480" fill="#eee4d4"/>
+  <rect width="720" height="480" fill="url(#grain)"/>
+  <rect x="20" y="20" width="680" height="440" rx="8" fill="none" stroke="#5b2528" stroke-width="3"/>
+  <rect x="30" y="30" width="660" height="420" rx="5" fill="none" stroke="#9a7560" stroke-width="1.5"/>
+  <path d="M547 92a54 54 0 1 0 58 78 49 49 0 0 1-58-78Z" fill="#a94445" stroke="#542529" stroke-width="4"/>
+  <g fill="none" stroke="#542529" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 327c67-30 142-29 211 0l34 49H92Z" fill="#c9ad91"/>
+    <path d="M167 309c12-42 43-66 82-63 30 2 55 21 62 50-25 10-47 24-64 44-21-15-47-25-80-31Z" fill="#eee4d4"/>
+    <path d="M214 274c14-15 39-17 54-4 11 10 14 25 8 39-15 9-29 20-41 34-21-7-33-25-31-43"/>
+    <path d="M236 290c10-6 21-6 30 0"/>
+    <path d="M229 286h1m38 0h1" stroke-width="6"/>
+    <path d="M383 368h82l-8-110h-66Z" fill="#a94445"/>
+    <path d="M391 258h66l-11-17h-43Z" fill="#d1b58d"/>
+    <path d="M423 239c-15-22 4-30 0-45 19 15 17 30 0 45Z" fill="#a94445"/>
+    <path d="M96 389h375" stroke="#542529"/>
+    <path d="M119 104c12-22 45-17 45 7 0 18-22 20-22 39m0 18v2"/>
+    <path d="M328 99c12-22 45-17 45 7 0 18-22 20-22 39m0 18v2"/>
+    <path d="M492 218c12-22 45-17 45 7 0 18-22 20-22 39m0 18v2"/>
+  </g>
+  <g fill="#542529" font-family="Georgia,serif" font-size="40" font-style="italic">
+    <text x="134" y="202">?</text><text x="344" y="197">?</text><text x="508" y="318">?</text>
+  </g>
+  <path d="M100 420h520" stroke="#a94445" stroke-width="2"/>
+  <circle cx="360" cy="420" r="5" fill="#a94445"/>
+</svg>
