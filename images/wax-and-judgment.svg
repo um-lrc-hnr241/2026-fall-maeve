@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-labelledby="title desc">
+  <title id="title">The changing wax</title>
+  <desc id="desc">A candle and a pool of melted wax are linked by a curved arrow, illustrating recognition through change.</desc>
+  <rect width="720" height="480" fill="#f1e7d8"/>
+  <rect x="20" y="20" width="680" height="440" rx="8" fill="none" stroke="#54252a" stroke-width="3"/>
+  <rect x="34" y="34" width="652" height="412" rx="5" fill="none" stroke="#9b6060" stroke-width="1.5"/>
+  <path d="M104 105h512M104 376h512" stroke="#9b6060" stroke-width="1.5"/>
+  <text x="215" y="88" text-anchor="middle" fill="#54252a" font-family="Georgia,serif" font-size="19" letter-spacing="2">BEFORE</text>
+  <text x="505" y="88" text-anchor="middle" fill="#54252a" font-family="Georgia,serif" font-size="19" letter-spacing="2">AFTER</text>
+  <path d="M181 186h67v146h-67z" fill="#fff8eb" stroke="#54252a" stroke-width="3"/>
+  <path d="M181 216h67m-67 83h67" stroke="#9b6060" stroke-width="2"/>
+  <path d="M214 186c-21-22 11-30 0-50-11 16-22 27-13 44 3 5 8 8 13 6Z" fill="#a63a3f" stroke="#54252a" stroke-width="2"/>
+  <path d="M456 322c22-22 36-12 51-22 13-9 30-5 45-14 15-9 27 2 43-5v51H456z" fill="#fff8eb" stroke="#54252a" stroke-width="3"/>
+  <path d="M480 321c5-10 6-17 4-24m45 9c-2-10 1-17 7-24m34 15c4-8 4-14 2-20" fill="none" stroke="#9b6060" stroke-width="3" stroke-linecap="round"/>
+  <path d="M275 240c54-72 112-72 165 0" fill="none" stroke="#8b3038" stroke-width="4" stroke-linecap="round"/>
+  <path d="m428 225 15 16-22 4" fill="none" stroke="#8b3038" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="360" cy="241" r="23" fill="#ead9c4" stroke="#54252a" stroke-width="2"/>
+  <text x="360" y="249" text-anchor="middle" fill="#54252a" font-family="Georgia,serif" font-size="24">?</text>
+  <text x="360" y="419" text-anchor="middle" fill="#54252a" font-family="Georgia,serif" font-size="17" letter-spacing="2">WHAT MAKES IT THE SAME?</text>
+</svg>
