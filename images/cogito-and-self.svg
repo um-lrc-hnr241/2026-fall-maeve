@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-labelledby="title desc">
+  <title id="title">The thinking self</title>
+  <desc id="desc">A reflective human face inside a framed oval, surrounded by lines suggesting thought and self-awareness.</desc>
+  <rect width="720" height="480" fill="#eee4d4"/>
+  <path d="M36 66h648M36 414h648" stroke="#9a7560" stroke-width="2"/>
+  <rect x="20" y="20" width="680" height="440" rx="8" fill="none" stroke="#5b2528" stroke-width="3"/>
+  <ellipse cx="360" cy="239" rx="151" ry="165" fill="#e3d2bb" stroke="#542529" stroke-width="4"/>
+  <ellipse cx="360" cy="239" rx="130" ry="145" fill="none" stroke="#a94445" stroke-width="2" stroke-dasharray="3 8"/>
+  <g fill="none" stroke="#542529" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M314 151c18-20 51-25 75-13 36 18 51 54 46 91-2 16-11 28-10 44 1 24 16 42 31 59-21 25-49 39-84 39-46 0-82-23-99-61 12-20 14-39 9-59-12-47 0-79 32-100Z" fill="#eee4d4"/>
+    <path d="M336 215c12-10 27-10 39-1m29-1c10-8 23-8 33-1"/>
+    <path d="M350 221v8m47-8v8" stroke-width="6"/>
+    <path d="M379 230c-2 17-11 26-8 34 3 6 10 8 18 6"/>
+    <path d="M351 287c20 12 43 12 63-1"/>
+    <path d="M321 182c15-11 32-15 49-12m32 0c17-3 34 2 47 13" stroke-width="3"/>
+  </g>
+  <g fill="none" stroke="#a94445" stroke-width="3" stroke-linecap="round">
+    <path d="M360 45v25m-13-13h26M360 408v25m-13-13h26"/>
+    <path d="M194 238h-25m13-13v26m369-13h-25m13-13v26"/>
+    <path d="M247 116l-18-18m18 0-18 18m244 244-18-18m18 0-18 18"/>
+  </g>
+  <g fill="#542529">
+    <circle cx="360" cy="75" r="5"/><circle cx="360" cy="403" r="5"/>
+    <circle cx="202" cy="238" r="5"/><circle cx="518" cy="238" r="5"/>
+  </g>
+  <path d="M280 386c25 12 52 18 80 18s55-6 80-18" fill="none" stroke="#9a7560" stroke-width="2"/>
+</svg>
