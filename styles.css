@@ -1,10 +1,10 @@
 :root {
-  --text: #211817;
-  --muted: #554542;
-  --background: #f8f3eb;
-  --accent: #8b2028;
-  --border: #c9b8a7;
-  --paper: #fffdf9;
+  --text: #f5eeee;
+  --muted: #d0c2c0;
+  --background: #090808;
+  --accent: #ff737a;
+  --border: #594044;
+  --paper: #171313;
   --max-width: 70rem;
 }
 
@@ -171,14 +171,15 @@ main {
   height: min(4.5rem, 10.5vw);
   height: round(min(4.5rem, 10.5vw), 1px);   /* whole pixels, where round() is understood */
   margin: 2rem auto 0;
-  border: solid var(--text);
+  border: solid #f5eeee;
   border-width: 3px 1px 1px 0;
-  background: var(--paper);
+  background: #f5eeee;
 }
 
 .piano-rule span {
   flex: 1;
-  border-left: 1px solid var(--text);
+  border-left: 1px solid #211817;
+  background: #f5eeee;
 }
 
 /* The sharps: 7/624 of the width, centred on the line between two naturals. */
@@ -193,7 +194,7 @@ main {
   height: 62.5%;
   margin: 0 calc(100% * -4 / 624) 0 calc(100% * -3 / 624);
   border: 0;
-  background: var(--text);
+  background: #171313;
 }
 
 .content-section {
@@ -268,7 +269,7 @@ main {
   place-items: center;
   border: 1px dashed var(--border);
   color: var(--muted);
-  background: #f3ece2;
+  background: #211817;
   font-size: 0.9rem;
   text-align: center;
 }
@@ -416,4 +417,39 @@ nav a[aria-current="page"]::after {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Keep the optional player controls within the site's black-and-red palette. */
+.player-piano-toggle {
+  background: linear-gradient(135deg, #8b2028, #d43c47) !important;
+  box-shadow: 0 0.15rem 0.6rem rgba(212, 60, 71, 0.35) !important;
+}
+
+.player-piano-toggle[aria-pressed="true"] {
+  animation: none !important;
+  box-shadow: 0 0 0.9rem rgba(255, 115, 122, 0.55) !important;
+}
+
+.player-piano-toggle[aria-pressed="true"] .player-piano-icon {
+  animation: none !important;
+}
+
+.player-piano-toggle[aria-pressed="true"] .player-piano-state {
+  color: #171313 !important;
+}
+
+.player-piano-toast,
+.player-piano-card {
+  border-color: #594044 !important;
+  background: #171313 !important;
+  box-shadow: 0 0.6rem 1.6rem rgba(0, 0, 0, 0.55) !important;
+}
+
+.player-piano-levels i,
+.piano-rule span.player-piano-lit {
+  background: linear-gradient(#ff9a9f, #c32f3a) !important;
+}
+
+.piano-rule.player-piano-playing {
+  box-shadow: 0 0 1.4rem rgba(255, 115, 122, 0.4);
 }
