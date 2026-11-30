@@ -117,8 +117,8 @@
 
   /* ----------------------------------------------------------- The interface */
 
-  const SANS = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
-  const MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace';
+  const SANS = '"Merriweather", Georgia, serif';
+  const MONO = '"Merriweather", Georgia, serif';
 
   const style = document.createElement('style');
   style.textContent = `
