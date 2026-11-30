@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-labelledby="title desc">
+  <title id="title">The senses and doubt</title>
+  <desc id="desc">A candle glows beneath an observing eye in a dark, ornamental frame.</desc>
+  <rect width="720" height="480" fill="#f1e7d8"/>
+  <rect x="20" y="20" width="680" height="440" rx="8" fill="none" stroke="#54252a" stroke-width="3"/>
+  <rect x="34" y="34" width="652" height="412" rx="5" fill="none" stroke="#9b6060" stroke-width="1.5"/>
+  <path d="M58 88h75m-37-37v75M587 88h75m-37-37v75M58 392h75m-37-37v75m491-38h75m-37-37v75" fill="none" stroke="#9b6060" stroke-width="2"/>
+  <circle cx="360" cy="145" r="69" fill="#ead9c4" stroke="#54252a" stroke-width="3"/>
+  <path d="M288 145q72-65 144 0-72 65-144 0Z" fill="#f8f2e8" stroke="#54252a" stroke-width="4"/>
+  <circle cx="360" cy="145" r="21" fill="#8b3038"/>
+  <circle cx="360" cy="145" r="9" fill="#221718"/>
+  <circle cx="368" cy="137" r="4" fill="#fff4e4"/>
+  <path d="M337 276h46v93h-46z" fill="#f8f2e8" stroke="#54252a" stroke-width="3"/>
+  <path d="M337 298h46m-46 54h46" stroke="#9b6060" stroke-width="2"/>
+  <path d="M360 276c-24-21 10-32 0-52-12 18-25 29-14 48 3 5 8 7 14 4Z" fill="#a63a3f" stroke="#54252a" stroke-width="2"/>
+  <path d="M306 370h108m-95 12h82" stroke="#54252a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M248 227c30-24 53-31 77-34m147 34c-30-24-53-31-77-34" fill="none" stroke="#9b6060" stroke-width="2" stroke-dasharray="4 8"/>
+  <circle cx="249" cy="227" r="4" fill="#8b3038"/><circle cx="471" cy="227" r="4" fill="#8b3038"/>
+  <text x="360" y="425" text-anchor="middle" fill="#54252a" font-family="Georgia,serif" font-size="17" letter-spacing="3">SEEING · DOUBTING · THINKING</text>
+</svg>
