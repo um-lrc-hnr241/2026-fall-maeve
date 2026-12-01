@@ -1,10 +1,10 @@
 :root {
-  --text: #f5eeee;
-  --muted: #d0c2c0;
-  --background: #090808;
-  --accent: #ff737a;
-  --border: #594044;
-  --paper: #171313;
+  --text: #f7f0e8;
+  --muted: #d8c9bd;
+  --background: #100d0c;
+  --accent: #ff8585;
+  --border: #684b45;
+  --paper: #1d1715;
   --max-width: 70rem;
 }
 
@@ -486,4 +486,29 @@ nav a[aria-current="page"]::after {
   display: block;
   margin-bottom: 0.35rem;
   color: var(--text);
+}
+
+/* Subtle, warm texture and fine ornamental rules lend the pages a vintage feel. */
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(112, 43, 42, 0.2), transparent 48%),
+    repeating-linear-gradient(135deg, transparent 0 28px, rgba(255, 255, 255, 0.012) 28px 29px),
+    var(--background);
+}
+
+.hero {
+  border-bottom: 3px double var(--border);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(112, 43, 42, 0.16), transparent 70%),
+    var(--paper);
+}
+
+.content-section {
+  border-bottom: 1px dotted var(--border);
+}
+
+.page-card,
+.profile-card,
+.illustration-card {
+  box-shadow: inset 0 1px 0 rgba(255, 235, 220, 0.035);
 }
