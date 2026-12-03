@@ -986,3 +986,146 @@ a:focus-visible {
     transform: none;
   }
 }
+
+/* Shared editorial system: readable academic pages and restrained exhibition details. */
+:root {
+  --text: #e4e0d7;
+  --muted: #b6aea3;
+  --background: #090909;
+  --accent: #c87a80;
+  --border: #403637;
+  --paper: #111010;
+}
+
+body {
+  font-family: "Merriweather", Georgia, serif;
+}
+
+.content-section > p:not(.eyebrow),
+.page-intro > p:not(.eyebrow),
+.content-note {
+  max-width: 72ch;
+}
+
+.content-section h2,
+.page-intro h1,
+.profile-card h2 {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+.eyebrow,
+.card-label {
+  color: #d18b8e;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.scene-metadata small {
+  margin-top: 0.25rem;
+  color: #e4d2cf;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.13em;
+  line-height: 1.5;
+}
+
+.scene-controls.is-transitioning {
+  pointer-events: auto;
+}
+
+.scene-controls .scene-selector:disabled {
+  opacity: 1;
+}
+
+.exhibition-index {
+  margin: 0 0 1rem;
+  padding: 1.5rem 0 1.25rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.exhibition-index dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  margin: 0;
+}
+
+.exhibition-index dl div {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 0.85rem;
+  border-left: 2px solid #71363b;
+}
+
+.exhibition-index dt,
+.exhibition-index dd,
+.exhibition-index > p {
+  margin: 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+}
+
+.exhibition-index dt {
+  color: #b6aea3;
+}
+
+.exhibition-index dd {
+  color: #e4e0d7;
+}
+
+.exhibition-index > p {
+  margin-top: 1rem;
+  color: #b6aea3;
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+}
+
+/* Keep navigation and cards editorial rather than pill-shaped or promotional. */
+nav a {
+  border-radius: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+nav a[aria-current="page"] {
+  border-color: transparent;
+  color: #f0d9d8;
+  background: transparent;
+}
+
+.page-card,
+.profile-card,
+.illustration-card {
+  border-top-color: #71363b;
+  background: #111010;
+  box-shadow: none;
+}
+
+.page-card:hover,
+.page-card:focus-visible {
+  box-shadow: none;
+}
+
+@media (max-width: 42rem) {
+  .exhibition-index dl {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .scene-metadata {
+    top: 1.75rem;
+    right: 2rem;
+    left: 2rem;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-card:hover,
+  .page-card:focus-visible {
+    transform: none;
+  }
+}
