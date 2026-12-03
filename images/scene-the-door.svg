@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="canyon-sky" x2="0" y2="1"><stop stop-color="#22292c"/><stop offset=".56" stop-color="#697174"/><stop offset="1" stop-color="#b8aaa0"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#596164"/><stop offset="1" stop-color="#111719"/></linearGradient>
+    <linearGradient id="light" x2="0" y2="1"><stop stop-color="#fff6dc"/><stop offset=".5" stop-color="#e5d6bc" stop-opacity=".65"/><stop offset="1" stop-color="#fff1d5" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#canyon-sky)"/>
+  <path d="M0 0h460l220 280 110 245H0Zm1600 0h-460L920 280 810 525h790Z" fill="#282a2a"/>
+  <path d="m0 120 300 190 170 265H0zm1600 0-300 190-170 265h470z" fill="#454645"/>
+  <path d="M0 530q230-75 440 14t360-4q260-87 800 7v453H0Z" fill="url(#water)"/>
+  <path d="M670 0h260v540H670z" fill="url(#light)" opacity=".86"/>
+  <path d="M790 90h20v440h-20z" fill="#fff5df"/>
+  <path d="M0 553q320-45 620 10m360-8q320-48 620 8M210 615q210-30 390 10m400-10q210-30 390 10M510 702q150-20 265 8m55 0q150-20 265 8" fill="none" stroke="#eee1ce" stroke-opacity=".28" stroke-width="3"/>
+  <path d="M0 0h150l270 515H0zm1600 0h-150l-270 515h420z" fill="#151718" opacity=".55"/>
+  <path d="M0 0h34v1000H0zm1566 0h34v1000h-34z" fill="#08090a" opacity=".84"/>
+  <path d="M0 940q400-80 800-15t800-12v87H0z" fill="#090b0c" opacity=".84"/>
+</svg>
