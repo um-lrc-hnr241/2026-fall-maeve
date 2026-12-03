@@ -51,18 +51,24 @@
   const metadataDescription = metadata.querySelector('span');
   const metadataAnnotation = metadata.querySelector('small');
   let transitioning = false;
+  const videos = new Map();
 
   scenes.forEach((scene, index) => {
     const video = document.createElement('video');
     video.src = scene.video;
-    video.autoplay = true;
+    video.autoplay = false;
     video.muted = true;
     video.loop = true;
     video.playsInline = true;
+    video.preload = 'auto';
     video.setAttribute('aria-hidden', 'true');
     video.classList.toggle('is-active', index === 0);
     video.dataset.scene = scene.id;
+    video.addEventListener('error', () => {
+      console.error(`Scene video failed to load: ${scene.video}`, video.error);
+    });
     stage.appendChild(video);
+    videos.set(scene.id, video);
 
     const button = document.createElement('button');
     button.type = 'button';
@@ -72,6 +78,32 @@
     button.setAttribute('aria-pressed', String(index === 0));
     button.textContent = `${scene.number} — ${scene.name}`;
     controls.appendChild(button);
+  });
+
+  function waitUntilReady(video) {
+    if (video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const cleanup = () => {
+        video.removeEventListener('canplay', onReady);
+        video.removeEventListener('error', onError);
+      };
+      const onReady = () => {
+        cleanup();
+        resolve();
+      };
+      const onError = () => {
+        cleanup();
+        reject(video.error || new Error('Video could not be loaded.'));
+      };
+      video.addEventListener('canplay', onReady, { once: true });
+      video.addEventListener('error', onError, { once: true });
+      video.load();
+    });
+  }
+
+  const firstVideo = videos.get(scenes[0].id);
+  waitUntilReady(firstVideo).then(() => firstVideo.play()).catch((error) => {
+    console.error(`Scene video failed to load or play: ${scenes[0].video}`, error);
   });
 
   const foreground = document.createElement('img');
@@ -124,35 +156,50 @@
     hero.addEventListener('pointerleave', resetParallax);
   }
 
-  controls.addEventListener('click', (event) => {
+  controls.addEventListener('click', async (event) => {
     const button = event.target.closest('button[data-scene]');
     if (!button || transitioning || button.getAttribute('aria-pressed') === 'true') return;
 
     const scene = scenes.find((item) => item.id === button.dataset.scene);
-    if (!scene) return;
+    const incoming = scene && videos.get(scene.id);
+    if (!scene || !incoming) return;
     transitioning = true;
     controls.classList.add('is-transitioning');
+
+    try {
+      await waitUntilReady(incoming);
+      await incoming.play();
+    } catch (error) {
+      console.error(`Scene video failed to load or play: ${scene.video}`, error);
+      controls.classList.remove('is-transitioning');
+      transitioning = false;
+      return;
+    }
+
+    const outgoing = stage.querySelector('video.is-active');
     foreground.classList.add('is-transitioning');
     metadata.classList.add('is-transitioning');
-    stage.querySelectorAll('img[data-scene]').forEach((image) => {
-      image.classList.toggle('is-active', image.dataset.scene === scene.id);
+    stage.querySelectorAll('video[data-scene]').forEach((video) => {
+      video.classList.toggle('is-active', video === incoming);
     });
     controls.querySelectorAll('button[data-scene]').forEach((selector) => {
       selector.setAttribute('aria-pressed', String(selector === button));
     });
 
+    const transitionDuration = reduceMotion.matches ? 0 : 1000;
     window.setTimeout(() => {
       metadataTitle.textContent = scene.name;
       metadataDescription.textContent = scene.description;
       metadataAnnotation.textContent = scene.annotation;
       metadata.classList.remove('is-transitioning');
-    }, 1000);
+    }, transitionDuration);
 
     window.setTimeout(() => {
+      if (outgoing && outgoing !== incoming) outgoing.pause();
       controls.classList.remove('is-transitioning');
       foreground.classList.remove('is-transitioning');
       transitioning = false;
-    }, 1000);
+    }, transitionDuration);
   });
 
   reduceMotion.addEventListener?.('change', () => {
