@@ -1207,3 +1207,19 @@ nav a[aria-current="page"] {
     animation: none;
   }
 }
+
+.scene-stage img.scene-foreground {
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none;
+}
+
+.scene-stage img.scene-foreground.is-transitioning {
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-stage img.scene-foreground {
+    animation: none;
+  }
+}
