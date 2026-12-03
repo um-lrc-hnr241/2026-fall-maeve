@@ -8,6 +8,7 @@
       number: '01',
       name: 'The Loop',
       description: 'A train crosses a dusty frontier beneath distant mountains, suggesting recurring narratives.',
+      annotation: 'NARRATIVE CYCLE / 01',
       image: 'images/scene-the-loop.svg'
     },
     {
@@ -15,6 +16,7 @@
       number: '02',
       name: 'The Awakening',
       description: 'Porcelain-white synthetic forms and delicate fibers emerge from a dark laboratory.',
+      annotation: 'SELF-AWARENESS / EMERGING',
       image: 'images/scene-the-awakening.svg'
     },
     {
@@ -22,6 +24,7 @@
       number: '03',
       name: 'The Forge',
       description: 'A symmetrical archive surrounds a suspended crimson core, evoking memory and identity.',
+      annotation: 'IDENTITY MODEL / UNRESOLVED',
       image: 'images/scene-the-forge.svg'
     },
     {
@@ -29,6 +32,7 @@
       number: '04',
       name: 'The Door',
       description: 'A fog-filled canyon opens toward a distant vertical light above still water.',
+      annotation: 'NARRATIVE STATUS / UNBOUND',
       image: 'images/scene-the-door.svg'
     }
   ];
@@ -41,10 +45,11 @@
   const metadata = document.createElement('div');
   metadata.className = 'scene-metadata';
   metadata.setAttribute('aria-live', 'polite');
-  metadata.innerHTML = '<strong></strong><span></span>';
+  metadata.innerHTML = '<strong></strong><span></span><small></small>';
   hero.appendChild(metadata);
   const metadataTitle = metadata.querySelector('strong');
   const metadataDescription = metadata.querySelector('span');
+  const metadataAnnotation = metadata.querySelector('small');
   let transitioning = false;
 
   scenes.forEach((scene, index) => {
@@ -74,6 +79,7 @@
 
   metadataTitle.textContent = scenes[0].name;
   metadataDescription.textContent = scenes[0].description;
+  metadataAnnotation.textContent = scenes[0].annotation;
 
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -124,10 +130,6 @@
     controls.classList.add('is-transitioning');
     foreground.classList.add('is-transitioning');
     metadata.classList.add('is-transitioning');
-    controls.querySelectorAll('button[data-scene]').forEach((selector) => {
-      selector.disabled = true;
-    });
-
     stage.querySelectorAll('img[data-scene]').forEach((image) => {
       image.classList.toggle('is-active', image.dataset.scene === scene.id);
     });
@@ -138,15 +140,13 @@
     window.setTimeout(() => {
       metadataTitle.textContent = scene.name;
       metadataDescription.textContent = scene.description;
+      metadataAnnotation.textContent = scene.annotation;
       metadata.classList.remove('is-transitioning');
     }, 800);
 
     window.setTimeout(() => {
       controls.classList.remove('is-transitioning');
       foreground.classList.remove('is-transitioning');
-      controls.querySelectorAll('button[data-scene]').forEach((selector) => {
-        selector.disabled = false;
-      });
       transitioning = false;
     }, 1600);
   });
