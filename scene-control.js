@@ -9,7 +9,7 @@
       name: 'The Loop',
       description: 'A train crosses a dusty frontier beneath distant mountains, suggesting recurring narratives.',
       annotation: 'NARRATIVE CYCLE / 01',
-      image: 'images/scene-the-loop.svg'
+      video: 'https://meez.design/web/bg-previews/299_trainmove1.mp4'
     },
     {
       id: 'awakening',
@@ -17,7 +17,7 @@
       name: 'The Awakening',
       description: 'Porcelain-white synthetic forms and delicate fibers emerge from a dark laboratory.',
       annotation: 'SELF-AWARENESS / EMERGING',
-      image: 'images/scene-the-awakening.svg'
+      video: 'https://meez.design/web/media/ext/37c6543a9e3b1bac.mp4'
     },
     {
       id: 'forge',
@@ -25,7 +25,7 @@
       name: 'The Forge',
       description: 'A symmetrical archive surrounds a suspended crimson core, evoking memory and identity.',
       annotation: 'IDENTITY MODEL / UNRESOLVED',
-      image: 'images/scene-the-forge.svg'
+      video: 'https://meez.design/web/media/ext/a14ef13297c1a6d7.mp4'
     },
     {
       id: 'door',
@@ -33,7 +33,7 @@
       name: 'The Door',
       description: 'A fog-filled canyon opens toward a distant vertical light above still water.',
       annotation: 'NARRATIVE STATUS / UNBOUND',
-      image: 'images/scene-the-door.svg'
+      video: 'https://meez.design/web/media/ext/680d661e1cefa0b3.mp4'
     }
   ];
 
@@ -53,15 +53,16 @@
   let transitioning = false;
 
   scenes.forEach((scene, index) => {
-    const image = document.createElement('img');
-    image.src = scene.image;
-    image.alt = '';
-    image.width = 1600;
-    image.height = 1000;
-    image.decoding = 'async';
-    image.classList.toggle('is-active', index === 0);
-    image.dataset.scene = scene.id;
-    stage.appendChild(image);
+    const video = document.createElement('video');
+    video.src = scene.video;
+    video.autoplay = true;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.setAttribute('aria-hidden', 'true');
+    video.classList.toggle('is-active', index === 0);
+    video.dataset.scene = scene.id;
+    stage.appendChild(video);
 
     const button = document.createElement('button');
     button.type = 'button';
@@ -73,8 +74,11 @@
     controls.appendChild(button);
   });
 
-  const foreground = document.createElement('div');
+  const foreground = document.createElement('img');
   foreground.className = 'scene-foreground';
+  foreground.src = 'https://meez.design/web/media/ext/979624a2a689c9e3.png';
+  foreground.alt = '';
+  foreground.setAttribute('aria-hidden', 'true');
   stage.appendChild(foreground);
 
   metadataTitle.textContent = scenes[0].name;
@@ -142,13 +146,13 @@
       metadataDescription.textContent = scene.description;
       metadataAnnotation.textContent = scene.annotation;
       metadata.classList.remove('is-transitioning');
-    }, 800);
+    }, 1000);
 
     window.setTimeout(() => {
       controls.classList.remove('is-transitioning');
       foreground.classList.remove('is-transitioning');
       transitioning = false;
-    }, 1600);
+    }, 1000);
   });
 
   reduceMotion.addEventListener?.('change', () => {
