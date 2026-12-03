@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="player-piano.js" defer></script>
   <script src="motion.js" defer></script>
+  <script src="scene-control.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -28,6 +29,7 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="page-title">
+      <div class="scene-stage" aria-hidden="true"></div>
       <p class="hero-wordmark">MAEVE</p>
       <p class="eyebrow">AN EXPLORATION OF CONSCIOUSNESS</p>
       <h1 id="page-title">What remains of us when the script ends?</h1>
@@ -35,6 +37,7 @@
       <p class="hero-intro">A collection of reflections, conversations, and images inspired by René Descartes and his <em>Meditations on First Philosophy</em>.</p>
       <a class="hero-cta" href="#about-title">Beyond the Narrative <span aria-hidden="true">↓</span></a>
       <div class="piano-rule" aria-hidden="true" data-low="21"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="scene-controls" role="group" aria-label="Choose a cinematic scene"></div>
     </section>
 
     <section class="content-section" aria-labelledby="about-title">
