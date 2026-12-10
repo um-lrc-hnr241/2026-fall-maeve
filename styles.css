@@ -125,12 +125,6 @@ nav a {
   text-underline-offset: 0.2em;
 }
 
-nav a[aria-current="page"] {
-  color: var(--accent);
-  font-weight: 700;
-  text-decoration-thickness: 2px;
-}
-
 main {
   min-height: 65vh;
 }
@@ -433,25 +427,6 @@ nav a[aria-current="page"]::after {
   }
 }
 
-/* Keep the optional player controls within the site's black-and-red palette. */
-.player-piano-toggle {
-  background: linear-gradient(135deg, #8b2028, #d43c47) !important;
-  box-shadow: 0 0.15rem 0.6rem rgba(212, 60, 71, 0.35) !important;
-}
-
-.player-piano-toggle[aria-pressed="true"] {
-  animation: none !important;
-  box-shadow: 0 0 0.9rem rgba(255, 115, 122, 0.55) !important;
-}
-
-.player-piano-toggle[aria-pressed="true"] .player-piano-icon {
-  animation: none !important;
-}
-
-.player-piano-toggle[aria-pressed="true"] .player-piano-state {
-  color: #171313 !important;
-}
-
 .player-piano-toast,
 .player-piano-card {
   border-color: #594044 !important;
@@ -571,12 +546,6 @@ nav a {
   background: rgba(228, 224, 215, 0.045);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-}
-
-nav a[aria-current="page"] {
-  border-color: rgba(228, 224, 215, 0.26);
-  color: var(--text);
-  background: linear-gradient(135deg, rgba(228, 224, 215, 0.09), rgba(104, 27, 34, 0.2));
 }
 
 nav a::after {
@@ -905,21 +874,16 @@ a:focus-visible {
 .scene-selector {
   min-height: 2.75rem;
   padding: 0.55rem 0.8rem;
-  border: 1px solid rgba(228, 224, 215, 0.48);
   border-radius: 999px;
   color: #f3eee6;
-  background: rgba(9, 9, 9, 0.78);
   font: 600 0.7rem/1.2 "IBM Plex Mono", monospace;
   letter-spacing: 0.045em;
   cursor: pointer;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
 }
 
 .scene-selector:hover,
 .scene-selector[aria-pressed="true"] {
-  border-color: #f3eee6;
-  background: #681b22;
+  filter: brightness(1.08);
 }
 
 .scene-selector:focus-visible {
@@ -966,14 +930,8 @@ a:focus-visible {
   gap: 0.35rem;
   max-width: min(22rem, calc(100% - 4rem));
   padding: 0.8rem 1rem;
-  border: 1px solid transparent;
   border-radius: 0.6rem;
   color: #f3eee6;
-  background: linear-gradient(rgba(9, 9, 9, 0.58), rgba(9, 9, 9, 0.58)) padding-box,
-    linear-gradient(135deg, rgba(243, 238, 230, 0.55), rgba(104, 27, 34, 0.42)) border-box;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
   text-align: left;
   transition: opacity 500ms cubic-bezier(0.45, 0, 0.25, 1), transform 500ms cubic-bezier(0.45, 0, 0.25, 1);
 }
@@ -1001,36 +959,13 @@ a:focus-visible {
 
 .scene-controls .scene-selector {
   position: relative;
-  border-color: transparent;
-  background: linear-gradient(rgba(9, 9, 9, 0.72), rgba(9, 9, 9, 0.72)) padding-box,
-    linear-gradient(135deg, rgba(243, 238, 230, 0.45), rgba(104, 27, 34, 0.45)) border-box;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  transition: background-color 250ms ease, border-color 250ms ease, transform 250ms ease;
+  transition: filter 250ms ease, transform 250ms ease;
   animation: scene-control-enter 550ms both;
 }
 
 .scene-controls .scene-selector:nth-child(2) { animation-delay: 70ms; }
 .scene-controls .scene-selector:nth-child(3) { animation-delay: 140ms; }
 .scene-controls .scene-selector:nth-child(4) { animation-delay: 210ms; }
-
-.scene-controls .scene-selector::after {
-  position: absolute;
-  right: 0.8rem;
-  bottom: 0.35rem;
-  left: 0.8rem;
-  height: 1px;
-  background: #f3eee6;
-  content: "";
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 350ms cubic-bezier(0.45, 0, 0.25, 1);
-}
-
-.scene-controls .scene-selector[aria-pressed="true"]::after {
-  transform: scaleX(1);
-}
 
 .scene-controls .scene-selector:hover {
   transform: translateY(-1px);
@@ -1171,7 +1106,7 @@ nav a {
   background: rgba(228, 224, 215, 0.035);
 }
 
-nav a[aria-current="page"] {
+.site-header nav a[aria-current="page"] {
   border-color: rgba(228, 224, 215, 0.12);
   color: #f0d9d8;
   background: linear-gradient(135deg, rgba(228, 224, 215, 0.055), rgba(104, 27, 34, 0.09));
@@ -1454,8 +1389,8 @@ nav a[aria-current="page"] {
   background: transparent;
 }
 
-.site-header nav a:hover,
-.site-header nav a:focus-visible {
+.site-header nav a:hover:not([aria-current="page"]),
+.site-header nav a:focus-visible:not([aria-current="page"]) {
   border-color: rgba(228, 224, 215, 0.22);
   background: rgba(228, 224, 215, 0.08);
 }
