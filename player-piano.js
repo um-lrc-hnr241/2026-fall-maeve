@@ -137,8 +137,11 @@
   height: 1.75rem;
   margin: 0;
   padding: 0 0.3rem 0 0.6rem;
-  border: 0;
+  border: 1.4px solid transparent;
   border-radius: 999px;
+  background: linear-gradient(135deg, rgba(228, 224, 215, 0.01), rgba(228, 224, 215, 0.008) 52%, rgba(104, 27, 34, 0.01)) padding-box;
+  -webkit-backdrop-filter: blur(4px) saturate(115%);
+  backdrop-filter: blur(4px) saturate(115%);
   transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
   color: #fff;
   font: 700 0.78rem/1 ${SANS};
