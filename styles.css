@@ -1475,3 +1475,22 @@ nav a {
     display: none;
   }
 }
+
+/* Show only the selected scene fallback until its video is playing. */
+.hero .scene-stage img.scene-fallback {
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 1000ms ease-in-out;
+}
+
+.hero .scene-stage img.scene-fallback.is-active {
+  opacity: 1;
+}
+
+.hero .scene-stage video {
+  z-index: 1;
+}
+
+.hero .scene-stage video.is-active {
+  opacity: 1;
+}
