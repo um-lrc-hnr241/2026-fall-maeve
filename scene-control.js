@@ -59,27 +59,15 @@
   const metadataAnnotation = metadata.querySelector('small');
   let transitioning = false;
   const videos = new Map();
-  const diagnostic = document.createElement('p');
-  diagnostic.className = 'scene-diagnostic';
-  diagnostic.setAttribute('role', 'status');
-  diagnostic.setAttribute('aria-live', 'polite');
-  diagnostic.textContent = 'Loading cinematic scene…';
-  hero.appendChild(diagnostic);
-
-  function report(message) {
-    diagnostic.textContent = message;
-    diagnostic.hidden = !message;
-  }
 
   scenes.forEach((scene, index) => {
     const fallback = document.createElement('img');
     fallback.className = 'scene-fallback';
     fallback.src = fallbacks[scene.id];
     fallback.alt = '';
+    fallback.dataset.scene = scene.id;
+    fallback.classList.toggle('is-active', index === 0);
     fallback.setAttribute('aria-hidden', 'true');
-    fallback.addEventListener('error', () => {
-      report(`Scene illustration could not be loaded: ${fallback.src}`);
-    });
     stage.appendChild(fallback);
 
     const video = document.createElement('video');
@@ -92,12 +80,10 @@
     video.playsInline = true;
     video.preload = 'auto';
     video.setAttribute('aria-hidden', 'true');
-    video.classList.toggle('is-active', index === 0);
     video.dataset.scene = scene.id;
     video.addEventListener('error', () => {
       const detail = video.error ? ` (media error ${video.error.code})` : '';
       console.error(`Scene video failed to load: ${scene.video}${detail}`, video.error);
-      report(`Scene video failed${detail}; showing the local illustration instead.`);
     });
     stage.appendChild(video);
     videos.set(scene.id, video);
@@ -153,12 +139,12 @@
 
   const firstVideo = videos.get(scenes[0].id);
   waitUntilReady(firstVideo).then(() => waitForPlayback(firstVideo)).then(() => {
-    report(`Cinematic scene playing · ${firstVideo.videoWidth} × ${firstVideo.videoHeight}`);
+    firstVideo.classList.add('is-active');
+    stage.querySelector('.scene-fallback[data-scene="loop"]')?.classList.remove('is-active');
   }).catch((error) => {
     firstVideo.pause();
     firstVideo.classList.remove('is-active');
     console.error(`Scene video failed to load or play: ${scenes[0].video}`, error);
-    report(`Cinematic video unavailable (${error.message}); showing the local scene illustration.`);
   });
 
   const foreground = document.createElement('img');
@@ -173,7 +159,6 @@
   });
   foreground.addEventListener('error', () => {
     console.error(`Scene foreground PNG failed to load: ${foreground.src}`);
-    report('The transparent foreground image could not be loaded; the local scene illustration remains visible.');
   });
   stage.appendChild(foreground);
 
@@ -230,42 +215,33 @@
     transitioning = true;
     controls.classList.add('is-transitioning');
 
-    try {
-      await waitUntilReady(incoming);
-      await waitForPlayback(incoming);
-    } catch (error) {
-      console.error(`Scene video failed to load or play: ${scene.video}`, error);
-      report(`Cinematic video unavailable (${error.message}); showing the local scene illustration.`);
-      controls.classList.remove('is-transitioning');
-      transitioning = false;
-      return;
-    }
-
-    const outgoing = stage.querySelector('video.is-active');
-    foreground.classList.add('is-transitioning');
-    metadata.classList.add('is-transitioning');
-    stage.querySelectorAll('video[data-scene]').forEach((video) => {
-      video.classList.toggle('is-active', video === incoming);
-    });
-    report(`Cinematic scene playing · ${incoming.videoWidth} × ${incoming.videoHeight}`);
     controls.querySelectorAll('button[data-scene]').forEach((selector) => {
       selector.setAttribute('aria-pressed', String(selector === button));
     });
+    stage.querySelectorAll('.scene-fallback[data-scene]').forEach((fallback) => {
+      fallback.classList.toggle('is-active', fallback.dataset.scene === scene.id);
+    });
+    stage.querySelectorAll('video[data-scene]').forEach((video) => {
+      video.pause();
+      video.classList.remove('is-active');
+    });
+    metadataTitle.textContent = scene.name;
+    metadataDescription.textContent = scene.description;
+    metadataAnnotation.textContent = scene.annotation;
 
-    const transitionDuration = reduceMotion.matches ? 0 : 1000;
-    window.setTimeout(() => {
-      metadataTitle.textContent = scene.name;
-      metadataDescription.textContent = scene.description;
-      metadataAnnotation.textContent = scene.annotation;
-      metadata.classList.remove('is-transitioning');
-    }, transitionDuration);
-
-    window.setTimeout(() => {
-      if (outgoing && outgoing !== incoming) outgoing.pause();
+    try {
+      await waitUntilReady(incoming);
+      await waitForPlayback(incoming);
+      incoming.classList.add('is-active');
+      stage.querySelector(`.scene-fallback[data-scene="${scene.id}"]`)?.classList.remove('is-active');
+    } catch (error) {
+      incoming.pause();
+      incoming.classList.remove('is-active');
+      console.error(`Scene video failed to load or play: ${scene.video}`, error);
+    } finally {
       controls.classList.remove('is-transitioning');
-      foreground.classList.remove('is-transitioning');
       transitioning = false;
-    }, transitionDuration);
+    }
   });
 
   reduceMotion.addEventListener?.('change', () => {
