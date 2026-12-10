@@ -50,7 +50,7 @@
   if (!hero || !stage || !controls) return;
 
   const metadata = document.createElement('div');
-  metadata.className = 'scene-metadata';
+  metadata.className = 'scene-metadata liquid-glass';
   metadata.setAttribute('aria-live', 'polite');
   metadata.innerHTML = '<strong></strong><span></span><small></small>';
   hero.appendChild(metadata);
@@ -104,7 +104,7 @@
 
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'scene-selector';
+    button.className = 'scene-selector liquid-glass';
     button.dataset.scene = scene.id;
     button.setAttribute('aria-label', `${scene.number} — ${scene.name}: ${scene.description}`);
     button.setAttribute('aria-pressed', String(index === 0));
