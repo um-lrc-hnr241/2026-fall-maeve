@@ -139,8 +139,7 @@
   padding: 0 0.3rem 0 0.6rem;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(135deg, #7c3aed, #db2777);
-  box-shadow: 0 0.15rem 0.6rem rgba(124, 58, 237, 0.35);
+  transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
   color: #fff;
   font: 700 0.78rem/1 ${SANS};
   white-space: nowrap;
@@ -184,17 +183,16 @@
 }
 
 .player-piano-toggle[aria-pressed="true"] {
-  box-shadow: 0 0 0.8rem rgba(219, 39, 119, 0.7), 0 0 1.4rem rgba(124, 58, 237, 0.5);
-  animation: player-piano-pulse 1.25s ease-in-out infinite;
+  box-shadow: 0 0 0.8rem rgba(180, 76, 84, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 .player-piano-toggle[aria-pressed="true"] .player-piano-state {
-  background: #fff;
-  color: #7c3aed;
+  background: rgba(104, 27, 34, 0.24);
+  color: #f0d9d8;
 }
 
 .player-piano-toggle[aria-pressed="true"] .player-piano-icon {
-  animation: player-piano-bounce 0.625s ease-in-out infinite alternate;
+  animation: none;
 }
 
 .player-piano-burst {
@@ -527,7 +525,7 @@
   const item = document.createElement(menu ? 'li' : 'div');
   item.className = 'player-piano';
   item.innerHTML = `
-    <button type="button" class="player-piano-toggle" aria-pressed="false">
+    <button type="button" class="player-piano-toggle liquid-glass" aria-pressed="false">
       <span class="player-piano-icon" aria-hidden="true">🎹</span>
       <span class="player-piano-name">Mariposa Saloon Player Piano</span>
       <span class="player-piano-state" aria-hidden="true">OFF</span>
