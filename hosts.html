@@ -11,13 +11,15 @@
   <link rel="stylesheet" href="styles.css">
   <script src="player-piano.js" defer></script>
   <script src="motion.js" defer></script>
+  <script src="navigation.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <p class="site-title"><a href="index.html">Descartes <span aria-hidden="true">&amp;</span> the Meditations</a></p>
     <nav aria-label="Main navigation">
-      <ul>
+      <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation"><span class="menu-toggle-icon" aria-hidden="true">☰</span><span class="menu-toggle-text">Menu</span></button>
+      <ul id="primary-navigation">
         <li><a href="index.html">Introduction</a></li>
         <li><a href="hosts.html" aria-current="page">Hosts</a></li>
         <li><a href="journal.html">Journal</a></li>
