@@ -686,22 +686,41 @@ nav a::after {
   gap: 1.25rem;
   margin-top: 0.5rem;
   padding: 0.85rem 1.15rem;
-  border: 1px solid rgba(228, 224, 215, 0.35);
-  border-radius: 999px;
   color: var(--text);
-  background: rgba(228, 224, 215, 0.055);
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.75rem;
   letter-spacing: 0.035em;
   text-decoration: none;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
 }
 
-.hero-cta:hover,
-.hero-cta:focus-visible {
-  border-color: #b8a99a;
-  background: rgba(104, 27, 34, 0.4);
+.liquid-glass {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1.4px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(135deg, rgba(228, 224, 215, 0.012), rgba(228, 224, 215, 0.006) 52%, rgba(104, 27, 34, 0.012)) padding-box,
+    linear-gradient(125deg, rgba(255, 255, 255, 0.52), rgba(228, 224, 215, 0.14) 34%, rgba(104, 27, 34, 0.42) 70%, rgba(255, 255, 255, 0.34)) border-box;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0.3rem 0.8rem rgba(0, 0, 0, 0.18);
+  -webkit-backdrop-filter: blur(4px) saturate(115%);
+  backdrop-filter: blur(4px) saturate(115%);
+  transition: filter 180ms ease, box-shadow 180ms ease;
+}
+
+.liquid-glass::before {
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.1), transparent 38% 72%, rgba(104, 27, 34, 0.08));
+  content: "";
+  pointer-events: none;
+}
+
+.hero-cta:hover {
+  filter: brightness(1.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0.4rem 0.9rem rgba(0, 0, 0, 0.22);
 }
 
 .hero-cta:focus-visible,
