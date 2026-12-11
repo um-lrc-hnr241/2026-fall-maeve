@@ -132,7 +132,6 @@ main {
 .hero {
   padding: clamp(2rem, 7vw, 5.5rem) clamp(1.25rem, 6vw, 4rem);
   border-bottom: 1px solid var(--border);
-  background: var(--paper);
   text-align: center;
 }
 
@@ -577,9 +576,6 @@ nav a::after {
   justify-content: center;
   overflow: hidden;
   border-bottom: 1px solid rgba(228, 224, 215, 0.18);
-  background:
-    radial-gradient(ellipse at 50% 45%, rgba(52, 67, 74, 0.19), transparent 48%),
-    linear-gradient(180deg, rgba(9, 9, 9, 0.25), #090909 100%);
   text-align: center;
 }
 
