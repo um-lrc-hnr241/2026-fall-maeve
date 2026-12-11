@@ -915,6 +915,7 @@
   const HOLD = 0.8;        // share of a note's length its key stays down on screen
 
   let session = null;   // everything belonging to the current run; null while silent
+  let wakeOnInteraction = null;
 
   function openContext() {
     try {
@@ -963,7 +964,6 @@
       } else if (s.heard) {
         // The browser or the system has taken the audio away.
         stop();
-        forget();
       }
     };
     const resuming = ctx.resume();
@@ -973,7 +973,6 @@
     s.patience = setTimeout(() => {
       if (session === s && !s.heard && ctx.state !== 'running') {
         stop();
-        forget();
       }
     }, saved ? 1000 : 4000);
     return true;
@@ -983,6 +982,7 @@
     s.begun = true;
     s.piano = buildPiano(s.ctx);
     show(true);
+    removeWakeListeners();
     remember(s, s.bar);
     // The grand plays once its notes are rendered; failing that, the oscillators do.
     renderGrand(s.ctx).then((tuned) => {
@@ -1071,6 +1071,10 @@
   function stop(abrupt) {
     const s = session;
     if (!s) return;
+    if (s.begun && s.strike) {
+      const bar = Math.floor((((position(s) % total) + total) % total) / BAR);
+      remember(s, bar);
+    }
     session = null;
     clearInterval(s.timer);
     clearTimeout(s.patience);
@@ -1088,6 +1092,23 @@
   /* --------------------------------------------------- Memory between pages */
 
   const MEMORY = 'player-piano';
+  const PREFERENCE = 'player-piano-preference';
+
+  function enabledPreference() {
+    try {
+      return localStorage.getItem(PREFERENCE) !== 'off';
+    } catch (error) {
+      return true;
+    }
+  }
+
+  function rememberPreference(on) {
+    try {
+      localStorage.setItem(PREFERENCE, on ? 'on' : 'off');
+    } catch (error) {
+      // The default remains enabled when storage is unavailable.
+    }
+  }
 
   function remember(s, bar) {
     try {
@@ -1115,21 +1136,32 @@
     }
   }
 
+  function removeWakeListeners() {
+    if (!wakeOnInteraction) return;
+    window.removeEventListener('pointerdown', wakeOnInteraction);
+    window.removeEventListener('keydown', wakeOnInteraction);
+    wakeOnInteraction = null;
+  }
+
   function resume() {
+    if (!enabledPreference()) return;
     const saved = recall();
-    if (saved) start(saved);
+    start(saved);
   }
 
   /* ------------------------------------------------------------------ Wiring */
 
   button.addEventListener('click', () => {
     if (session && session.begun) {
+      rememberPreference(false);
       stop();
-      forget();
       announce('⏹️', 'Freeze all motor functions.');
-    } else if (start(null)) {
-      announce('✅', 'Bring yourself back online.', NOW_PLAYING);
-      celebrate();
+    } else {
+      rememberPreference(true);
+      if (start(recall())) {
+        announce('✅', 'Bring yourself back online.', NOW_PLAYING);
+        celebrate();
+      }
     }
   });
 
@@ -1160,6 +1192,15 @@
     });
   }
 
+  wakeOnInteraction = (event) => {
+    if (event.target.closest && event.target.closest('.player-piano-toggle')) return;
+    if (enabledPreference() && !(session && session.begun)) {
+      if (session) stop(true);
+      start(recall());
+    }
+  };
+  window.addEventListener('pointerdown', wakeOnInteraction, { passive: true });
+  window.addEventListener('keydown', wakeOnInteraction);
   resume();
 
   console.log('%c🚀 Mariposa Saloon Player Piano initialized successfully', 'color: #7c3aed; font-weight: 700;');
