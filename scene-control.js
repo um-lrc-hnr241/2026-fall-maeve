@@ -103,15 +103,15 @@
   function waitUntilReady(video) {
     if (video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) return Promise.resolve();
     return new Promise((resolve, reject) => {
-      const timeout = window.setTimeout(() => {
-        cleanup();
-        reject(new Error('Timed out waiting for video data.'));
-      }, 8000);
       const cleanup = () => {
         window.clearTimeout(timeout);
         video.removeEventListener('canplay', onReady);
         video.removeEventListener('error', onError);
       };
+      const timeout = window.setTimeout(() => {
+        cleanup();
+        reject(new Error('Timed out waiting for video data.'));
+      }, 8000);
       const onReady = () => {
         cleanup();
         resolve();
@@ -122,13 +122,19 @@
       };
       video.addEventListener('canplay', onReady, { once: true });
       video.addEventListener('error', onError, { once: true });
-      video.load();
+      if (video.networkState === HTMLMediaElement.NETWORK_EMPTY) video.load();
     });
   }
 
   async function waitForPlayback(video) {
     const startingTime = video.currentTime;
-    await video.play();
+    let playTimer;
+    await Promise.race([
+      video.play(),
+      new Promise((resolve, reject) => {
+        playTimer = window.setTimeout(() => reject(new Error('Timed out starting video playback.')), 4000);
+      })
+    ]).finally(() => window.clearTimeout(playTimer));
     const deadline = performance.now() + 4000;
     while (performance.now() < deadline) {
       if (video.videoWidth > 0 && video.currentTime > startingTime + 0.05) return;
@@ -141,23 +147,26 @@
 
   function showFallback(sceneId) {
     const video = videos.get(sceneId);
-    if (video) {
-      video.pause();
-      video.classList.remove('is-active');
-    }
+    if (video) video.classList.remove('is-active');
     stage.querySelectorAll('.scene-fallback[data-scene]').forEach((fallback) => {
       fallback.classList.toggle('is-active', fallback.dataset.scene === sceneId);
     });
   }
 
-  async function selectScene(scene, button) {
+  function pauseWhenInactive(video, version) {
+    window.setTimeout(() => {
+      if (version === selectionVersion && selectedSceneId !== video.dataset.scene) video.pause();
+    }, 1000);
+  }
+
+  function selectScene(scene, button) {
     const version = ++selectionVersion;
     selectedSceneId = scene.id;
     stage.querySelector('.scene-foreground')?.classList.toggle('is-compatible', scene.id === 'loop');
 
     videos.forEach((video) => {
-      video.pause();
       video.classList.remove('is-active');
+      if (video.dataset.scene !== scene.id) pauseWhenInactive(video, version);
     });
     showFallback(scene.id);
     metadataTitle.textContent = scene.name;
@@ -168,20 +177,21 @@
     });
 
     const video = videos.get(scene.id);
-    try {
-      await waitUntilReady(video);
-      if (version !== selectionVersion) return;
-      await waitForPlayback(video);
-      if (version !== selectionVersion) {
-        video.pause();
-        return;
-      }
-      video.classList.add('is-active');
-      stage.querySelector(`.scene-fallback[data-scene="${scene.id}"]`)?.classList.remove('is-active');
-    } catch (error) {
-      if (version === selectionVersion) showFallback(scene.id);
-      console.error(`Scene video failed to load or play: ${scene.video}`, error);
-    }
+    waitUntilReady(video)
+      .then(() => {
+        if (version !== selectionVersion) return null;
+        return waitForPlayback(video);
+      })
+      .then((played) => {
+        if (!played || version !== selectionVersion) return;
+        video.classList.add('is-active');
+        stage.querySelector(`.scene-fallback[data-scene="${scene.id}"]`)?.classList.remove('is-active');
+      })
+      .catch((error) => {
+        if (version !== selectionVersion) return;
+        showFallback(scene.id);
+        console.error(`Scene video failed to load or play: ${scene.video}`, error);
+      });
   }
 
   selectScene(scenes[0], controls.querySelector('button[data-scene="loop"]'));
@@ -213,10 +223,10 @@
   function moveLayers() {
     currentX += (pointerX - currentX) * 0.08;
     currentY += (pointerY - currentY) * 0.08;
-    stage.style.setProperty('--parallax-x', `${currentX * 3}px`);
-    stage.style.setProperty('--parallax-y', `${currentY * 3}px`);
-    foreground.style.setProperty('--foreground-x', `${currentX * 7}px`);
-    foreground.style.setProperty('--foreground-y', `${currentY * 7}px`);
+    stage.style.setProperty('--parallax-x', `${currentX * 1.5}px`);
+    stage.style.setProperty('--parallax-y', `${currentY * 1.5}px`);
+    foreground.style.setProperty('--foreground-x', `${currentX * 3.5}px`);
+    foreground.style.setProperty('--foreground-y', `${currentY * 3.5}px`);
     if (Math.abs(pointerX - currentX) > 0.01 || Math.abs(pointerY - currentY) > 0.01) {
       frame = window.requestAnimationFrame(moveLayers);
     } else {
