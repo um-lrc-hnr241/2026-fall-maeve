@@ -57,7 +57,8 @@
   const metadataTitle = metadata.querySelector('strong');
   const metadataDescription = metadata.querySelector('span');
   const metadataAnnotation = metadata.querySelector('small');
-  let transitioning = false;
+  let selectedSceneId = scenes[0].id;
+  let selectionVersion = 0;
   const videos = new Map();
 
   scenes.forEach((scene, index) => {
@@ -84,6 +85,7 @@
     video.addEventListener('error', () => {
       const detail = video.error ? ` (media error ${video.error.code})` : '';
       console.error(`Scene video failed to load: ${scene.video}${detail}`, video.error);
+      if (scene.id === selectedSceneId) showFallback(scene.id);
     });
     stage.appendChild(video);
     videos.set(scene.id, video);
@@ -137,15 +139,51 @@
       : 'Video playback did not advance.');
   }
 
-  const firstVideo = videos.get(scenes[0].id);
-  waitUntilReady(firstVideo).then(() => waitForPlayback(firstVideo)).then(() => {
-    firstVideo.classList.add('is-active');
-    stage.querySelector('.scene-fallback[data-scene="loop"]')?.classList.remove('is-active');
-  }).catch((error) => {
-    firstVideo.pause();
-    firstVideo.classList.remove('is-active');
-    console.error(`Scene video failed to load or play: ${scenes[0].video}`, error);
-  });
+  function showFallback(sceneId) {
+    const video = videos.get(sceneId);
+    if (video) {
+      video.pause();
+      video.classList.remove('is-active');
+    }
+    stage.querySelectorAll('.scene-fallback[data-scene]').forEach((fallback) => {
+      fallback.classList.toggle('is-active', fallback.dataset.scene === sceneId);
+    });
+  }
+
+  async function selectScene(scene, button) {
+    const version = ++selectionVersion;
+    selectedSceneId = scene.id;
+
+    videos.forEach((video) => {
+      video.pause();
+      video.classList.remove('is-active');
+    });
+    showFallback(scene.id);
+    metadataTitle.textContent = scene.name;
+    metadataDescription.textContent = scene.description;
+    metadataAnnotation.textContent = scene.annotation;
+    controls.querySelectorAll('button[data-scene]').forEach((selector) => {
+      selector.setAttribute('aria-pressed', String(selector === button));
+    });
+
+    const video = videos.get(scene.id);
+    try {
+      await waitUntilReady(video);
+      if (version !== selectionVersion) return;
+      await waitForPlayback(video);
+      if (version !== selectionVersion) {
+        video.pause();
+        return;
+      }
+      video.classList.add('is-active');
+      stage.querySelector(`.scene-fallback[data-scene="${scene.id}"]`)?.classList.remove('is-active');
+    } catch (error) {
+      if (version === selectionVersion) showFallback(scene.id);
+      console.error(`Scene video failed to load or play: ${scene.video}`, error);
+    }
+  }
+
+  selectScene(scenes[0], controls.querySelector('button[data-scene="loop"]'));
 
   const foreground = document.createElement('img');
   foreground.className = 'scene-foreground';
@@ -161,10 +199,6 @@
     console.error(`Scene foreground PNG failed to load: ${foreground.src}`);
   });
   stage.appendChild(foreground);
-
-  metadataTitle.textContent = scenes[0].name;
-  metadataDescription.textContent = scenes[0].description;
-  metadataAnnotation.textContent = scenes[0].annotation;
 
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -205,43 +239,12 @@
     hero.addEventListener('pointerleave', resetParallax);
   }
 
-  controls.addEventListener('click', async (event) => {
+  controls.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-scene]');
-    if (!button || transitioning || button.getAttribute('aria-pressed') === 'true') return;
+    if (!button || button.dataset.scene === selectedSceneId) return;
 
     const scene = scenes.find((item) => item.id === button.dataset.scene);
-    const incoming = scene && videos.get(scene.id);
-    if (!scene || !incoming) return;
-    transitioning = true;
-    controls.classList.add('is-transitioning');
-
-    controls.querySelectorAll('button[data-scene]').forEach((selector) => {
-      selector.setAttribute('aria-pressed', String(selector === button));
-    });
-    stage.querySelectorAll('.scene-fallback[data-scene]').forEach((fallback) => {
-      fallback.classList.toggle('is-active', fallback.dataset.scene === scene.id);
-    });
-    stage.querySelectorAll('video[data-scene]').forEach((video) => {
-      video.pause();
-      video.classList.remove('is-active');
-    });
-    metadataTitle.textContent = scene.name;
-    metadataDescription.textContent = scene.description;
-    metadataAnnotation.textContent = scene.annotation;
-
-    try {
-      await waitUntilReady(incoming);
-      await waitForPlayback(incoming);
-      incoming.classList.add('is-active');
-      stage.querySelector(`.scene-fallback[data-scene="${scene.id}"]`)?.classList.remove('is-active');
-    } catch (error) {
-      incoming.pause();
-      incoming.classList.remove('is-active');
-      console.error(`Scene video failed to load or play: ${scene.video}`, error);
-    } finally {
-      controls.classList.remove('is-transitioning');
-      transitioning = false;
-    }
+    if (scene) selectScene(scene, button);
   });
 
   reduceMotion.addEventListener?.('change', () => {
