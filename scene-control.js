@@ -57,6 +57,7 @@
   const metadataTitle = metadata.querySelector('strong');
   const metadataDescription = metadata.querySelector('span');
   const metadataAnnotation = metadata.querySelector('small');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let selectedSceneId = scenes[0].id;
   let selectionVersion = 0;
   const videos = new Map();
@@ -137,7 +138,7 @@
     ]).finally(() => window.clearTimeout(playTimer));
     const deadline = performance.now() + 4000;
     while (performance.now() < deadline) {
-      if (video.videoWidth > 0 && video.currentTime > startingTime + 0.05) return;
+      if (video.videoWidth > 0 && video.currentTime > startingTime + 0.05) return true;
       await new Promise((resolve) => window.setTimeout(resolve, 100));
     }
     throw new Error(video.videoWidth === 0
@@ -177,18 +178,31 @@
     });
 
     const video = videos.get(scene.id);
+    if (reduceMotion.matches) {
+      video.pause();
+      showFallback(scene.id);
+      return;
+    }
     waitUntilReady(video)
       .then(() => {
         if (version !== selectionVersion) return null;
         return waitForPlayback(video);
       })
       .then((played) => {
-        if (!played || version !== selectionVersion) return;
+        if (version !== selectionVersion) {
+          if (selectedSceneId !== scene.id) video.pause();
+          return;
+        }
+        if (!played) return;
         video.classList.add('is-active');
         stage.querySelector(`.scene-fallback[data-scene="${scene.id}"]`)?.classList.remove('is-active');
       })
       .catch((error) => {
-        if (version !== selectionVersion) return;
+        if (version !== selectionVersion) {
+          if (selectedSceneId !== scene.id) video.pause();
+          return;
+        }
+        video.pause();
         showFallback(scene.id);
         console.error(`Scene video failed to load or play: ${scene.video}`, error);
       });
@@ -213,7 +227,6 @@
   stage.appendChild(foreground);
 
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let pointerX = 0;
   let pointerY = 0;
   let currentX = 0;
@@ -242,7 +255,7 @@
 
   if (finePointer.matches && !reduceMotion.matches) {
     hero.addEventListener('pointermove', (event) => {
-      if (event.pointerType === 'touch') return;
+      if (reduceMotion.matches || event.pointerType === 'touch') return;
       const bounds = hero.getBoundingClientRect();
       pointerX = Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width - 0.5) * 2));
       pointerY = Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height - 0.5) * 2));
@@ -271,6 +284,16 @@
       stage.style.setProperty('--parallax-y', '0px');
       foreground.style.setProperty('--foreground-x', '0px');
       foreground.style.setProperty('--foreground-y', '0px');
+      selectionVersion += 1;
+      videos.forEach((video) => {
+        video.pause();
+        video.classList.remove('is-active');
+      });
+      showFallback(selectedSceneId);
+    } else {
+      const scene = scenes.find((item) => item.id === selectedSceneId);
+      const button = controls.querySelector(`button[data-scene="${selectedSceneId}"]`);
+      if (scene && button) selectScene(scene, button);
     }
   });
 
