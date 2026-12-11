@@ -153,6 +153,7 @@
   async function selectScene(scene, button) {
     const version = ++selectionVersion;
     selectedSceneId = scene.id;
+    stage.querySelector('.scene-foreground')?.classList.toggle('is-compatible', scene.id === 'loop');
 
     videos.forEach((video) => {
       video.pause();
@@ -186,7 +187,8 @@
   selectScene(scenes[0], controls.querySelector('button[data-scene="loop"]'));
 
   const foreground = document.createElement('img');
-  foreground.className = 'scene-foreground';
+  foreground.className = `scene-foreground${selectedSceneId === 'loop' ? ' is-compatible' : ''}`;
+  foreground.dataset.scene = 'loop';
   foreground.src = 'https://meez.design/web/media/ext/979624a2a689c9e3.png';
   foreground.alt = '';
   foreground.setAttribute('aria-hidden', 'true');
@@ -211,10 +213,10 @@
   function moveLayers() {
     currentX += (pointerX - currentX) * 0.08;
     currentY += (pointerY - currentY) * 0.08;
-    stage.style.setProperty('--parallax-x', `${currentX * 5}px`);
-    stage.style.setProperty('--parallax-y', `${currentY * 5}px`);
-    foreground.style.setProperty('--foreground-x', `${currentX * 12}px`);
-    foreground.style.setProperty('--foreground-y', `${currentY * 12}px`);
+    stage.style.setProperty('--parallax-x', `${currentX * 3}px`);
+    stage.style.setProperty('--parallax-y', `${currentY * 3}px`);
+    foreground.style.setProperty('--foreground-x', `${currentX * 7}px`);
+    foreground.style.setProperty('--foreground-y', `${currentY * 7}px`);
     if (Math.abs(pointerX - currentX) > 0.01 || Math.abs(pointerY - currentY) > 0.01) {
       frame = window.requestAnimationFrame(moveLayers);
     } else {
