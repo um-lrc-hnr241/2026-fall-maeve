@@ -1509,3 +1509,32 @@ nav a {
 .hero .scene-stage video.is-active {
   opacity: 1;
 }
+
+/* One shared crossfade duration for scene artwork and video layers. */
+.hero .scene-stage img.scene-fallback,
+.hero .scene-stage video {
+  transition: opacity 1000ms ease-in-out;
+}
+
+.hero .scene-stage .scene-foreground {
+  transition: opacity 1000ms ease-in-out, transform 180ms ease-out;
+}
+
+.scene-controls .scene-selector[aria-pressed="true"] {
+  border-color: rgba(228, 224, 215, 0.55);
+  color: #fff;
+  background: linear-gradient(135deg, rgba(228, 224, 215, 0.16), rgba(104, 27, 34, 0.28));
+  box-shadow: 0 0 1rem rgba(200, 122, 128, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .scene-stage img.scene-fallback,
+  .hero .scene-stage video,
+  .hero .scene-stage .scene-foreground {
+    transition: none;
+  }
+
+  .hero .scene-stage .scene-foreground {
+    transform: none;
+  }
+}
