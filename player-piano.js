@@ -981,8 +981,6 @@
   function begin(s) {
     s.begun = true;
     s.piano = buildPiano(s.ctx);
-    show(true);
-    removeWakeListeners();
     remember(s, s.bar);
     // The grand plays once its notes are rendered; failing that, the oscillators do.
     renderGrand(s.ctx).then((tuned) => {
@@ -997,6 +995,8 @@
     s.lap = 0;
     s.next = Math.max(0, notes.findIndex((note) => note.start >= s.from));
     pump();
+    show(true);
+    removeWakeListeners();
     s.timer = setInterval(pump, TICK);
     if (octaves && !calm.matches) s.frame = requestAnimationFrame(draw);
   }
