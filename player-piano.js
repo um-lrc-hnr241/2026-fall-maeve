@@ -611,6 +611,7 @@
   }
 
   function show(on) {
+    if (on && (!session || session.ctx.state !== 'running')) return;
     button.setAttribute('aria-pressed', String(on));
     stateChip.textContent = on ? 'ON' : 'OFF';
     card.hidden = !on;
@@ -969,7 +970,7 @@
     const resuming = ctx.resume();
     if (resuming) resuming.catch(() => {});
 
-    if (!saved || s.heard) begin(s);
+    if (s.heard) begin(s);
     s.patience = setTimeout(() => {
       if (session === s && !s.heard && ctx.state !== 'running') {
         stop();
@@ -979,16 +980,18 @@
   }
 
   function begin(s) {
+    if (session !== s || s.ctx.state !== 'running' || s.begun) return;
     s.begun = true;
     s.piano = buildPiano(s.ctx);
     remember(s, s.bar);
     // The grand plays once its notes are rendered; failing that, the oscillators do.
     renderGrand(s.ctx).then((tuned) => {
-      if (session === s) play(s, tuned ? s.piano.hammer : s.piano.strike);
+      if (session === s && s.ctx.state === 'running') play(s, tuned ? s.piano.hammer : s.piano.strike);
     });
   }
 
   function play(s, strike) {
+    if (session !== s || s.ctx.state !== 'running') return;
     s.strike = strike;
     s.from = s.bar * BAR;
     s.origin = s.ctx.currentTime + LEAD - s.from * STEP;   // when the top of the roll passed, or will
