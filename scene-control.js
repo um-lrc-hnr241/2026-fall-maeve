@@ -240,6 +240,10 @@
     stage.style.setProperty('--parallax-y', `${currentY * 1.5}px`);
     foreground.style.setProperty('--foreground-x', `${currentX * 3.5}px`);
     foreground.style.setProperty('--foreground-y', `${currentY * 3.5}px`);
+    videos.forEach((video) => {
+      video.style.setProperty('--parallax-x', `${currentX * 5}px`);
+      video.style.setProperty('--parallax-y', `${currentY * 5}px`);
+    });
     if (Math.abs(pointerX - currentX) > 0.01 || Math.abs(pointerY - currentY) > 0.01) {
       frame = window.requestAnimationFrame(moveLayers);
     } else {
