@@ -266,6 +266,15 @@ main {
   margin: 0;
 }
 
+#clarissa-host-card > p:not(.eyebrow),
+#clarissa-host-card > blockquote {
+  display: none;
+}
+
+#clarissa-host-card .essay-link {
+  color: var(--text);
+}
+
 .profile-card h2 a {
   color: inherit;
   text-decoration: none;
