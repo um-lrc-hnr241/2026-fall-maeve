@@ -12,6 +12,43 @@
   <script src="player-piano.js" defer></script>
   <script src="motion.js" defer></script>
   <script src="navigation.js" defer></script>
+  <style>
+    .memory-jumps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      max-width: 38rem;
+      margin: 0 0 1rem;
+    }
+
+    .memory-jumps a {
+      display: flex;
+      min-height: 2.75rem;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--paper);
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .memory-jumps a:hover,
+    .memory-jumps a:focus-visible {
+      border-color: var(--accent);
+    }
+
+    #build7 {
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 42rem) {
+      .memory-jumps {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -34,17 +71,25 @@
       <h1>Memory</h1>
       <p>Essays and reflections from the hosts, gathered in one place.</p>
     </section>
-    <section class="profile-grid" aria-label="Individual author pages">
+    <nav class="memory-jumps" aria-label="Jump to an essay collection">
+      <a href="#build7">Build 7 — Individual Essays</a>
+      <a href="#build8">Build 8 — Final Essays</a>
+    </nav>
+    <section id="build7" class="content-section" aria-labelledby="build7-title">
+      <p class="eyebrow">Individual perspectives</p>
+      <h2 id="build7-title">Build 7 — Individual Essays</h2>
+      <section class="profile-grid" aria-label="Individual author pages">
       <article class="profile-card"><p class="eyebrow">Individual essay</p><h2><a href="nolan-xu-ji.html">Nolan Xu Ji</a></h2><p><a href="nolan-xu-ji.html">Read Nolan’s essay</a></p></article>
       <article class="profile-card"><p class="eyebrow">Individual essay</p><h2><a href="isabella-nestor.html">Isabella Nestor</a></h2><p><a href="isabella-nestor.html">Read Isabella’s essay</a></p></article>
       <article class="profile-card"><p class="eyebrow">Individual essay</p><h2><a href="kai.html">Kai</a></h2><p><a href="kai.html">Read Kai’s essay</a></p></article>
       <article class="profile-card"><p class="eyebrow">Individual essay</p><h2><a href="avery-vukhac.html">Avery Vukhac</a></h2><p><a href="avery-vukhac.html">Read Avery’s essay</a></p></article>
       <article class="profile-card"><p class="eyebrow">Individual essay</p><h2><a href="clarissa-mccarthy.html">Clarissa McCarthy</a></h2><p><a href="clarissa-mccarthy.html">Read Clarissa’s essay</a></p></article>
       <article class="profile-card"><p class="eyebrow">Individual essay</p><h2><a href="gabby-soto-ali.html">Gabriella Soto-Ali</a></h2><p><a href="gabby-soto-ali.html">Read Gabriella’s essay</a></p></article>
+      </section>
     </section>
     <section id="build8" class="content-section" aria-labelledby="build8-title">
       <p class="eyebrow">Final essays</p>
-      <h2 id="build8-title">Build 8 — Final Essay</h2>
+      <h2 id="build8-title">Build 8 — Final Essays</h2>
       <section class="profile-grid" aria-label="Build 8 essays">
         <article class="profile-card"><p class="eyebrow">Build 8 — Final Essay</p><h3><a href="nolan-xu-ji-build8.html">Nolan Xu Ji</a></h3><p><a href="nolan-xu-ji-build8.html">Read Nolan’s final essay</a></p></article>
         <article class="profile-card"><p class="eyebrow">Build 8 — Final Essay</p><h3><a href="isabella-nestor-build8.html">Isabella Nestor</a></h3><p><a href="isabella-nestor-build8.html">Read Isabella’s final essay</a></p></article>
